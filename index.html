@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#050505">
   <meta
     name="description"
-    content="Savage Division makes heavy-duty training apparel for people who control the controllables. Explore the Predator and Medusa pump covers."
+    content="Preview Savage Division Drop 001: the heavyweight Predator and Medusa pump covers."
   >
   <meta property="og:title" content="Savage Division | Heavy Athletics & Apparel">
   <meta
@@ -979,7 +979,28 @@
   .garment-views { display: grid; grid-template-columns: 3fr 2fr; align-items: center; background: white; color: #333; }
     .garment-views img { display: block; width: 100%; height: auto; }
     .garment-views figcaption { padding-bottom: .75rem; text-align: center; font-size: .875rem; }
-    @media (max-width: 600px) { .garment-views { grid-template-columns: 1fr; } }
+    .drop-status { color: var(--text); font-weight: 600; margin: -0.5rem 0 0.35rem; }
+    .drop-next { color: var(--muted); max-width: 67ch; margin: 0 0 1.5rem; }
+    .product-copy .product-fit { margin: 0.85rem 0; }
+    .product-update-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.45rem 0;
+      color: var(--text);
+      text-underline-offset: 0.25em;
+      text-decoration-color: var(--red-bright);
+    }
+    .mobile-front { display: none; }
+    @media (max-width: 600px) {
+      .garment-views { grid-template-columns: minmax(0, 1fr); }
+      .garment-views > figure + figure { display: none; }
+      .mobile-front { display: block; border-top: 1px solid var(--line); }
+      .mobile-front summary { min-height: 44px; padding: 0.75rem 1.25rem; cursor: pointer; }
+      .mobile-front figure { background: white; color: #333; text-align: center; }
+      .mobile-front img { display: block; width: 100%; height: auto; }
+      .mobile-front figcaption { padding-bottom: 0.75rem; font-size: 0.875rem; }
+    }
   </style>
 </head>
 
@@ -998,7 +1019,7 @@
         <a href="#arsenal">Arsenal</a>
       </nav>
 
-      <a class="header-cta" href="#drop-001">View Drop 001</a>
+      <a class="header-cta" href="#drop-001">Preview Drop 001</a>
 
       <button
         class="menu-toggle"
@@ -1016,21 +1037,21 @@
       <a href="#panther">Predator</a>
       <a href="#medusa">The Medusa</a>
       <a href="#arsenal">The Arsenal</a>
-      <a class="button" href="#drop-001">View Drop 001</a>
+      <a class="button" href="#drop-001">Preview Drop 001</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content">
-        <p class="eyebrow">Drop 01 / Pump Covers</p>
+        <p class="eyebrow">Drop 001 / Preview</p>
         <h1 id="hero-title">Control the <span>Controllables.</span></h1>
         <p class="hero-copy">
           Heavy-duty training apparel for people who build their lives through
-          discipline. The gear is ready. The work is on you.
+          discipline. Meet the first two pump covers.
         </p>
         <div class="hero-actions">
-          <a class="button" href="#drop-001">Explore Drop 001</a>
+          <a class="button" href="#drop-001">Preview Drop 001</a>
         </div>
       </div>
       <p class="hero-index">Savage Division / 01 — 2026</p>
@@ -1085,7 +1106,9 @@
 
     <section class="product-section" id="drop-001" aria-labelledby="drop-title">
       <div class="container">
-        <div class="section-heading"><h2 id="drop-title">Drop 001 Pump Covers</h2></div>
+        <div class="section-heading"><h2 id="drop-title">Drop 001 Preview</h2></div>
+        <p class="drop-status">Predator and Medusa. Two heavyweight pump covers. Orders aren’t open yet.</p>
+        <p class="drop-next">Pricing, garment measurements, shipping, and returns will be posted before launch. To request a launch email, choose a design below and send the message that opens in your email app.</p>
         <div class="product-grid">
           <article class="product-card" id="panther">
             <div class="garment-views"><figure><img src="predator-back.webp" width="550" height="430" loading="lazy" alt="Predator pump cover, back view"><figcaption>Back</figcaption></figure><figure><img src="predator-front.webp" width="550" height="430" loading="lazy" alt="Predator pump cover, front view"><figcaption>Front</figcaption></figure></div>
@@ -1094,7 +1117,13 @@
               <h3>Predator Pump Cover</h3>
               <p>A panther grips a loaded barbell across the back. The front carries the SD chest crest.</p>
               <ul class="spec-list"><li>Unisex heavyweight oversized tee</li><li>Black · S, M, L, XL, 2XL</li></ul>
+              <p class="product-fit">Cut roomy through the body. Garment measurements will be posted before orders open.</p>
+              <a class="product-update-link" href="mailto:hello@savagedivision.com?subject=Drop%20001%20updates%20%E2%80%94%20Predator&amp;body=Please%20email%20me%20when%20the%20Predator%20Pump%20Cover%20is%20available.">Request Predator updates by email</a>
             </div>
+            <details class="mobile-front">
+              <summary>View Predator front</summary>
+              <figure><img src="predator-front.webp" width="550" height="430" loading="lazy" alt="Predator pump cover, front view"><figcaption>Front</figcaption></figure>
+            </details>
           </article>
           <article class="product-card" id="medusa">
             <div class="garment-views"><figure><img src="medusa-back.webp" width="550" height="430" loading="lazy" alt="Medusa pump cover, back view"><figcaption>Back</figcaption></figure><figure><img src="medusa-front.webp" width="550" height="430" loading="lazy" alt="Medusa pump cover, front view"><figcaption>Front</figcaption></figure></div>
@@ -1103,7 +1132,13 @@
               <h3>Medusa Pump Cover</h3>
               <p>A sculpted Medusa framed by serpents above “Power Needs No Permission.” The front carries the SD chest crest.</p>
               <ul class="spec-list"><li>Unisex heavyweight oversized tee</li><li>Black · S, M, L, XL, 2XL</li></ul>
+              <p class="product-fit">Cut roomy through the body. Garment measurements will be posted before orders open.</p>
+              <a class="product-update-link" href="mailto:hello@savagedivision.com?subject=Drop%20001%20updates%20%E2%80%94%20Medusa&amp;body=Please%20email%20me%20when%20the%20Medusa%20Pump%20Cover%20is%20available.">Request Medusa updates by email</a>
             </div>
+            <details class="mobile-front">
+              <summary>View Medusa front</summary>
+              <figure><img src="medusa-front.webp" width="550" height="430" loading="lazy" alt="Medusa pump cover, front view"><figcaption>Front</figcaption></figure>
+            </details>
           </article>
         </div>
       </div>
@@ -1132,7 +1167,7 @@
           <article class="process-card">
             <p class="process-number">03 / Drop 01</p>
             <h3>Release With Intent</h3>
-            <p>Small-batch production, early access for the Division List, no unnecessary filler.</p>
+            <p>Small-batch production. Request an email when Drop 001 opens.</p>
           </article>
         </div>
       </div>
