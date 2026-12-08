@@ -1020,6 +1020,18 @@
       .mobile-front img { display: block; width: 100%; height: auto; }
       .mobile-front figcaption { padding-bottom: 0.75rem; font-size: 0.875rem; }
     }
+    .drop-signup { margin: 2rem 0; padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--line); border-top: 2px solid var(--red-bright); background: var(--surface); }
+    .drop-signup h3 { font: 400 clamp(2rem, 5vw, 3rem)/1 "Bebas Neue", sans-serif; margin: 0.45rem 0 0.7rem; }
+    .drop-signup p + p { margin-top: 0.55rem; }
+    .drop-signup .signup-note { color: var(--muted); font-size: 0.9rem; }
+    .drop-timer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.3rem, 2vw, 0.75rem); max-width: 28rem; margin: 1rem 0; }
+    .drop-timer span { background: var(--surface-raised); border: 1px solid var(--line); padding: 0.6rem 0.1rem; text-align: center; font: 400 clamp(0.66rem, 2vw, 0.8rem)/1.4 "DM Mono", monospace; color: var(--muted); }
+    .drop-timer b { display: block; color: var(--text); font-size: clamp(1.2rem, 4vw, 2rem); font-variant-numeric: tabular-nums; }
+    .signup-fields { display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 34rem; margin: 1rem 0; }
+    .signup-fields label { display: grid; gap: 0.25rem; color: var(--text); min-width: 0; }
+    .signup-fields select { width: 100%; min-height: 44px; padding: 0.35rem 0.5rem; background: var(--surface-raised); color: var(--text); border: 1px solid var(--muted); border-radius: 0; }
+    .drop-signup [hidden] { display: none; }
+    .signup-fallback { margin-top: 0.75rem; }
   </style>
 </head>
 
@@ -1038,7 +1050,7 @@
         <a href="#arsenal">Arsenal</a>
       </nav>
 
-      <a class="header-cta" href="#drop-001">Preview Drop 001</a>
+      <a class="header-cta" href="#drop-signup">Drop 001 Signup</a>
 
       <button
         class="menu-toggle"
@@ -1070,7 +1082,7 @@
           discipline. Meet the first two pump covers.
         </p>
         <div class="hero-actions">
-          <a class="button" href="#drop-001">Preview Drop 001</a>
+          <a class="button" href="#drop-signup">Join the Drop 001 List</a>
         </div>
       </div>
       <p class="hero-index">Savage Division / 01 — 2026</p>
@@ -1127,7 +1139,31 @@
       <div class="container">
         <div class="section-heading"><h2 id="drop-title">Drop 001 Preview</h2></div>
         <p class="drop-status">Predator and Medusa. Two heavyweight pump covers. Orders aren’t open yet.</p>
-        <p class="drop-next">Shipping is not included in the shirt price and will be shown at checkout when orders open. The return policy will be posted before launch. To request a launch email, choose a design below and send the message that opens in your email app.</p>
+        <p class="drop-next">Shipping is not included in the shirt price and will be shown at checkout if orders open. The return policy will be posted before launch.</p>
+        <section class="drop-signup" id="drop-signup" aria-labelledby="drop-signup-title">
+          <p class="eyebrow">Drop 001 / Interest List</p>
+          <h3 id="drop-signup-title">40 Signups. One Drop.</h3>
+          <p id="drop-deadline-copy">Sign up by <time datetime="2026-12-23T00:00:00-08:00">December 22, 2026 at 11:59 p.m. Pacific</time>. If 40 people sign up, we’ll move forward with Drop 001 and email the release details once orders are ready.</p>
+          <div class="drop-timer" id="drop-timer" aria-hidden="true" hidden>
+            <span><b id="drop-days">00</b>Days</span><span><b id="drop-hours">00</b>Hours</span><span><b id="drop-mins">00</b>Min</span><span><b id="drop-secs">00</b>Sec</span>
+          </div>
+          <p id="drop-signup-closed" role="status" hidden>The signup window is closed. Orders aren’t open. If you signed up, watch your inbox for Drop 001 news.</p>
+          <div id="drop-open-panel">
+            <p class="signup-note">Pick the shirt and size you’d buy. Each shirt is $45 plus shipping. No payment or reservation.</p>
+            <form id="drop-preference" hidden>
+              <div class="signup-fields">
+                <label for="drop-design">Design
+                  <select id="drop-design" required><option value="">Choose a design</option><option>Predator</option><option>Medusa</option></select>
+                </label>
+                <label for="drop-size">Size
+                  <select id="drop-size" required><option value="">Choose a size</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option></select>
+                </label>
+              </div>
+              <button class="button" type="submit">Open Signup Email</button>
+            </form>
+            <p class="signup-note signup-fallback">Send the email to join. One signup per person; we’ll use your email only for Drop 001 updates. No email app? Email <a class="product-update-link" href="mailto:hello@savagedivision.com?subject=Drop%20001%20signup">hello@savagedivision.com</a> with the subject “Drop 001 signup” and include your design and size.</p>
+          </div>
+        </section>
         <div class="product-grid">
           <article class="product-card" id="panther">
             <div class="garment-views"><figure><img src="predator-back.webp" width="550" height="430" loading="lazy" alt="Predator pump cover, back view"><figcaption>Back</figcaption></figure><figure><img src="predator-front.webp" width="550" height="430" loading="lazy" alt="Predator pump cover, front view"><figcaption>Front</figcaption></figure></div>
@@ -1138,7 +1174,7 @@
               <p>A panther grips a loaded barbell across the back. The front carries the SD chest crest.</p>
               <ul class="spec-list"><li>Unisex heavyweight oversized tee</li><li>Black · S, M, L, XL, 2XL</li></ul>
               <p class="product-fit">Cut roomy through the body. <a href="#size-guide">See the Drop 001 size guide</a></p>
-              <a class="product-update-link" href="mailto:hello@savagedivision.com?subject=Drop%20001%20updates%20%E2%80%94%20Predator&amp;body=Please%20email%20me%20when%20the%20Predator%20Pump%20Cover%20is%20available.">Request Predator updates by email</a>
+              <a class="product-update-link" href="#drop-signup" data-drop-design="Predator">Choose Predator for signup</a>
             </div>
             <details class="mobile-front">
               <summary>View Predator front</summary>
@@ -1154,7 +1190,7 @@
               <p>A sculpted Medusa framed by serpents above “Power Needs No Permission.” The front carries the SD chest crest.</p>
               <ul class="spec-list"><li>Unisex heavyweight oversized tee</li><li>Black · S, M, L, XL, 2XL</li></ul>
               <p class="product-fit">Cut roomy through the body. <a href="#size-guide">See the Drop 001 size guide</a></p>
-              <a class="product-update-link" href="mailto:hello@savagedivision.com?subject=Drop%20001%20updates%20%E2%80%94%20Medusa&amp;body=Please%20email%20me%20when%20the%20Medusa%20Pump%20Cover%20is%20available.">Request Medusa updates by email</a>
+              <a class="product-update-link" href="#drop-signup" data-drop-design="Medusa">Choose Medusa for signup</a>
             </div>
             <details class="mobile-front">
               <summary>View Medusa front</summary>
@@ -1250,6 +1286,43 @@
     }
     menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
     menu.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
+    (() => {
+      const deadline = Date.parse("2026-12-23T00:00:00-08:00");
+      const timer = document.getElementById("drop-timer");
+      const panel = document.getElementById("drop-open-panel");
+      const closed = document.getElementById("drop-signup-closed");
+      const form = document.getElementById("drop-preference");
+      const design = document.getElementById("drop-design");
+      const size = document.getElementById("drop-size");
+      const fields = ["drop-days", "drop-hours", "drop-mins", "drop-secs"].map(id => document.getElementById(id));
+      let interval;
+      function renderCountdown() {
+        const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        if (!seconds) {
+          timer.hidden = true;
+          panel.hidden = true;
+          closed.hidden = false;
+          clearInterval(interval);
+          return;
+        }
+        const units = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
+        units.forEach((unit, i) => { fields[i].textContent = String(unit).padStart(2, "0"); });
+      }
+      timer.hidden = false;
+      form.hidden = false;
+      renderCountdown();
+      if (!panel.hidden) interval = setInterval(renderCountdown, 1000);
+      document.querySelectorAll("[data-drop-design]").forEach(link => link.addEventListener("click", () => {
+        design.value = link.dataset.dropDesign;
+      }));
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (Date.now() >= deadline) { renderCountdown(); return; }
+        const subject = encodeURIComponent("Drop 001 signup");
+        const body = encodeURIComponent("Please email me about Savage Division Drop 001.\r\n\r\nDesign: " + design.value + "\r\nSize: " + size.value);
+        window.location.href = "mailto:hello@savagedivision.com?subject=" + subject + "&body=" + body;
+      });
+    })();
   </script>
 </body>
 </html>
