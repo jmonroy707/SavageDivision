@@ -1143,7 +1143,7 @@
         <section class="drop-signup" id="drop-signup" aria-labelledby="drop-signup-title">
           <p class="eyebrow">Drop 001 / Interest List</p>
           <h3 id="drop-signup-title">40 Signups. One Drop.</h3>
-          <p id="drop-deadline-copy">Sign up by <time datetime="2026-12-23T00:00:00-08:00">December 22, 2026 at 11:59 p.m. Pacific</time>. If 40 people sign up, we’ll move forward with Drop 001 and email the release details once orders are ready.</p>
+          <p id="drop-deadline-copy">Sign up by <time datetime="2027-01-01T00:00:00-08:00">midnight Pacific on New Year’s Eve (as January 1 begins)</time>. If 40 people sign up, we’ll move forward with Drop 001 and email the release details once orders are ready.</p>
           <div class="drop-timer" id="drop-timer" aria-hidden="true" hidden>
             <span><b id="drop-days">00</b>Days</span><span><b id="drop-hours">00</b>Hours</span><span><b id="drop-mins">00</b>Min</span><span><b id="drop-secs">00</b>Sec</span>
           </div>
@@ -1287,7 +1287,7 @@
     menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
     menu.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
     (() => {
-      const deadline = Date.parse("2026-12-23T00:00:00-08:00");
+      const deadline = Date.parse("2027-01-01T00:00:00-08:00");
       const timer = document.getElementById("drop-timer");
       const panel = document.getElementById("drop-open-panel");
       const closed = document.getElementById("drop-signup-closed");
