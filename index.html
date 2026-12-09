@@ -30,7 +30,8 @@
     "@type": "Organization",
     "name": "Savage Division",
     "url": "https://savagedivision.com/",
-    "description": "Heavy athletics and apparel built around discipline."
+    "description": "Heavy athletics and apparel built around discipline.",
+    "email": "contact@savagedivision.com"
   }
   </script>
 
@@ -1049,7 +1050,7 @@
         <a href="#arsenal">Arsenal</a>
       </nav>
 
-      <a class="header-cta" href="#drop-signup">Drop 001 Signup Status</a>
+      <a class="header-cta" href="#drop-signup">Drop 001 Signup</a>
 
       <button
         class="menu-toggle"
@@ -1081,7 +1082,7 @@
           discipline. Meet the first two pump covers.
         </p>
         <div class="hero-actions">
-          <a class="button" href="#drop-signup">Check Drop 001 Signup Status</a>
+          <a class="button" href="#drop-signup">Join the Drop 001 List</a>
         </div>
       </div>
       <p class="hero-index">Savage Division / 01 — 2026</p>
@@ -1139,16 +1140,15 @@
         <div class="section-heading"><h2 id="drop-title">Drop 001 Preview</h2></div>
         <p class="drop-status">Predator and Medusa. Two heavyweight pump covers. Orders aren’t open yet.</p>
         <p class="drop-next">Shipping is not included in the shirt price and will be shown at checkout if orders open. The return policy will be posted before launch.</p>
-        <section class="drop-signup" id="drop-signup" aria-labelledby="drop-signup-title" data-signup-paused>
+        <section class="drop-signup" id="drop-signup" aria-labelledby="drop-signup-title">
           <p class="eyebrow">Drop 001 / Interest List</p>
           <h3 id="drop-signup-title">40 Signups. One Drop.</h3>
-          <p role="status">Signups are temporarily paused while we set up email delivery. Check back soon. Orders are still closed.</p>
-          <p id="drop-deadline-copy" hidden>Sign up by <time datetime="2026-12-23T00:00:00-08:00">December 22, 2026 at 11:59 p.m. Pacific</time>. If 40 people sign up, we’ll move forward with Drop 001 and email the release details once orders are ready.</p>
+          <p id="drop-deadline-copy">Sign up by <time datetime="2026-12-23T00:00:00-08:00">December 22, 2026 at 11:59 p.m. Pacific</time>. If 40 people sign up, we’ll move forward with Drop 001 and email the release details once orders are ready.</p>
           <div class="drop-timer" id="drop-timer" aria-hidden="true" hidden>
             <span><b id="drop-days">00</b>Days</span><span><b id="drop-hours">00</b>Hours</span><span><b id="drop-mins">00</b>Min</span><span><b id="drop-secs">00</b>Sec</span>
           </div>
           <p id="drop-signup-closed" role="status" hidden>The signup window is closed. Orders aren’t open. If you signed up, watch your inbox for Drop 001 news.</p>
-          <div id="drop-open-panel" hidden inert>
+          <div id="drop-open-panel">
             <p class="signup-note">Pick the shirt and size you’d buy. Each shirt is $45 plus shipping. No payment or reservation.</p>
             <form id="drop-preference" hidden>
               <div class="signup-fields">
@@ -1161,7 +1161,7 @@
               </div>
               <button class="button" type="submit">Open Signup Email</button>
             </form>
-            <p class="signup-note signup-fallback">Send the email to join. One signup per person; we’ll use your email only for Drop 001 updates. No email app? Email <a class="product-update-link" href="mailto:hello@savagedivision.com?subject=Drop%20001%20signup">hello@savagedivision.com</a> with the subject “Drop 001 signup” and include your design and size.</p>
+            <p class="signup-note signup-fallback">Send the email to join. One signup per person; we’ll use your email only for Drop 001 updates. No email app? Email <a class="product-update-link" href="mailto:contact@savagedivision.com?subject=Drop%20001%20signup">contact@savagedivision.com</a> with the subject “Drop 001 signup” and include your design and size.</p>
           </div>
         </section>
         <div class="product-grid">
@@ -1174,7 +1174,7 @@
               <p>A panther grips a loaded barbell across the back. The front carries the SD chest crest.</p>
               <ul class="spec-list"><li>Unisex heavyweight oversized tee</li><li>Black · S, M, L, XL, 2XL</li></ul>
               <p class="product-fit">Cut roomy through the body. <a href="#size-guide">See the Drop 001 size guide</a></p>
-              <a class="product-update-link" href="#drop-signup" data-drop-design="Predator">Check signup status</a>
+              <a class="product-update-link" href="#drop-signup" data-drop-design="Predator">Choose Predator for signup</a>
             </div>
             <details class="mobile-front">
               <summary>View Predator front</summary>
@@ -1190,7 +1190,7 @@
               <p>A sculpted Medusa framed by serpents above “Power Needs No Permission.” The front carries the SD chest crest.</p>
               <ul class="spec-list"><li>Unisex heavyweight oversized tee</li><li>Black · S, M, L, XL, 2XL</li></ul>
               <p class="product-fit">Cut roomy through the body. <a href="#size-guide">See the Drop 001 size guide</a></p>
-              <a class="product-update-link" href="#drop-signup" data-drop-design="Medusa">Check signup status</a>
+              <a class="product-update-link" href="#drop-signup" data-drop-design="Medusa">Choose Medusa for signup</a>
             </div>
             <details class="mobile-front">
               <summary>View Medusa front</summary>
@@ -1287,7 +1287,6 @@
     menuButton.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
     menu.addEventListener("click", event => { if (event.target.closest("a")) setMenu(false); });
     (() => {
-      if (document.querySelector("[data-signup-paused]")) return;
       const deadline = Date.parse("2026-12-23T00:00:00-08:00");
       const timer = document.getElementById("drop-timer");
       const panel = document.getElementById("drop-open-panel");
@@ -1321,7 +1320,7 @@
         if (Date.now() >= deadline) { renderCountdown(); return; }
         const subject = encodeURIComponent("Drop 001 signup");
         const body = encodeURIComponent("Please email me about Savage Division Drop 001.\r\n\r\nDesign: " + design.value + "\r\nSize: " + size.value);
-        window.location.href = "mailto:hello@savagedivision.com?subject=" + subject + "&body=" + body;
+        window.location.href = "mailto:contact@savagedivision.com?subject=" + subject + "&body=" + body;
       });
     })();
   </script>
