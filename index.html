@@ -1150,18 +1150,8 @@
           <p id="drop-signup-closed" role="status" hidden>The signup window is closed. Orders aren’t open. If you signed up, watch your inbox for Drop 001 news.</p>
           <div id="drop-open-panel">
             <p class="signup-note">Pick the shirt and size you’d buy. The first 40 shirts sold across Predator and Medusa are $40.50 each plus shipping, 10% off the planned $45 price. No payment, no reservation, and no guaranteed availability.</p>
-            <form id="drop-preference" hidden>
-              <div class="signup-fields">
-                <label for="drop-design">Design
-                  <select id="drop-design" required><option value="">Choose a design</option><option>Predator</option><option>Medusa</option></select>
-                </label>
-                <label for="drop-size">Size
-                  <select id="drop-size" required><option value="">Choose a size</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option></select>
-                </label>
-              </div>
-              <button class="button" type="submit">Open Signup Email</button>
-            </form>
-            <p class="signup-note signup-fallback">Send the email to join. One signup per person; we’ll use your email only for Drop 001 updates. No email app? Email <a class="product-update-link" href="mailto:contact@savagedivision.com?subject=Drop%20001%20signup">contact@savagedivision.com</a> with the subject “Drop 001 signup” and include your design and size.</p>
+            <iframe class="signup-embed" title="Savage Division Drop 001 signup" src="https://docs.google.com/forms/d/e/1FAIpQLSfLxw7-P7cWzgdBSxR_jMlJD-zoTkofbEg_yxacTlYaH7kkfQ/viewform?embedded=true" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <p class="signup-note signup-alt">Form not loading? <a class="product-update-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfLxw7-P7cWzgdBSxR_jMlJD-zoTkofbEg_yxacTlYaH7kkfQ/viewform">Open the signup form directly</a>.</p>
           </div>
         </section>
         <div class="product-grid">
@@ -1174,7 +1164,7 @@
               <p>A panther grips a loaded barbell across the back. The front carries the SD chest crest.</p>
               <ul class="spec-list"><li>Unisex heavyweight oversized tee</li><li>Black · S, M, L, XL, 2XL</li></ul>
               <p class="product-fit">Cut roomy through the body. <a href="#size-guide">See the Drop 001 size guide</a></p>
-              <a class="product-update-link" href="#drop-signup" data-drop-design="Predator">Choose Predator for signup</a>
+              <a class="product-update-link" href="#drop-signup">Join the Drop 001 list</a>
             </div>
             <details class="mobile-front">
               <summary>View Predator front</summary>
@@ -1190,7 +1180,7 @@
               <p>A sculpted Medusa framed by serpents above “Power Needs No Permission.” The front carries the SD chest crest.</p>
               <ul class="spec-list"><li>Unisex heavyweight oversized tee</li><li>Black · S, M, L, XL, 2XL</li></ul>
               <p class="product-fit">Cut roomy through the body. <a href="#size-guide">See the Drop 001 size guide</a></p>
-              <a class="product-update-link" href="#drop-signup" data-drop-design="Medusa">Choose Medusa for signup</a>
+              <a class="product-update-link" href="#drop-signup">Join the Drop 001 list</a>
             </div>
             <details class="mobile-front">
               <summary>View Medusa front</summary>
@@ -1291,9 +1281,6 @@
       const timer = document.getElementById("drop-timer");
       const panel = document.getElementById("drop-open-panel");
       const closed = document.getElementById("drop-signup-closed");
-      const form = document.getElementById("drop-preference");
-      const design = document.getElementById("drop-design");
-      const size = document.getElementById("drop-size");
       const fields = ["drop-days", "drop-hours", "drop-mins", "drop-secs"].map(id => document.getElementById(id));
       let interval;
       function renderCountdown() {
@@ -1309,19 +1296,8 @@
         units.forEach((unit, i) => { fields[i].textContent = String(unit).padStart(2, "0"); });
       }
       timer.hidden = false;
-      form.hidden = false;
       renderCountdown();
       if (!panel.hidden) interval = setInterval(renderCountdown, 1000);
-      document.querySelectorAll("[data-drop-design]").forEach(link => link.addEventListener("click", () => {
-        design.value = link.dataset.dropDesign;
-      }));
-      form.addEventListener("submit", event => {
-        event.preventDefault();
-        if (Date.now() >= deadline) { renderCountdown(); return; }
-        const subject = encodeURIComponent("Drop 001 signup");
-        const body = encodeURIComponent("Please email me about Savage Division Drop 001.\r\n\r\nDesign: " + design.value + "\r\nSize: " + size.value);
-        window.location.href = "mailto:contact@savagedivision.com?subject=" + subject + "&body=" + body;
-      });
     })();
   </script>
   <!-- Cloudflare Web Analytics -->
